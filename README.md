@@ -1,5 +1,7 @@
 # Menu Engineering Matrix & Delivery Profit Calculator
 
+[![CI](https://github.com/codeaustral-oss/menu-engineering-calc/actions/workflows/ci.yml/badge.svg)](https://github.com/codeaustral-oss/menu-engineering-calc/actions/workflows/ci.yml)
+
 > **Live Web App (Free, Zero Login):** https://codeaustral-oss.github.io/menu-engineering-calc/
 
 A zero-dependency, 100% browser-based implementation of the **Kasavana & Smith Menu Engineering Matrix** plus a **Delivery App Commission Profit Simulator** (DoorDash, Uber Eats, Grubhub, Rappi, iFood).
