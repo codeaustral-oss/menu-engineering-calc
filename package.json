@@ -1,0 +1,12 @@
+{
+  "name": "menu-engineering-calc",
+  "version": "1.0.0",
+  "description": "Free open-source Kasavana & Smith Menu Engineering Matrix (Stars, Plowhorses, Puzzles, Dogs) and delivery-app commission profit simulator.",
+  "type": "module",
+  "exports": { ".": "./src/engine.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "license": "MIT",
+  "author": "CodeAustral LLC <hello@codeaustral.com> (https://codeaustral.com/)",
+  "repository": { "type": "git", "url": "https://github.com/codeaustral-oss/menu-engineering-calc.git" },
+  "homepage": "https://codeaustral-oss.github.io/menu-engineering-calc/"
+}

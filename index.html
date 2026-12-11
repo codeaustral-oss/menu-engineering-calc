@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu Engineering Matrix &amp; Delivery Profit Calculator (Kasavana &amp; Smith)</title>
+  <meta name="description" content="Free open-source Kasavana &amp; Smith Menu Engineering Matrix (Stars, Plowhorses, Puzzles, Dogs) and delivery-app commission profit simulator." />
+  <style>
+    :root { --bg:#faf8f4; --card:#ffffff; --ink:#1c1a17; --muted:#615b52; --line:#e3ddd2; --accent:#b5380a; --star:#186a3b; --plow:#9a6700; --puzzle:#1f4e99; --dog:#9e2a2b; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141311; --card:#1d1b18; --ink:#f3efe8; --muted:#a69e92; --line:#312d27; --accent:#e86f3e; --star:#4cc37d; --plow:#e6b84c; --puzzle:#6da4ff; --dog:#f07172; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.55 ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+    main { max-width:1120px; margin:0 auto; padding:32px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:24px; }
+    h1 { font-size:clamp(24px, 3.8vw, 36px); line-height:1.12; letter-spacing:-0.025em; margin:0 0 6px; }
+    .sub { margin:0; color:var(--muted); max-width:660px; }
+    .nav { display:flex; gap:14px; font-size:14px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .controls { display:flex; gap:14px; flex-wrap:wrap; align-items:end; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px; }
+    .ctrl label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+    .ctrl input { width:130px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:inherit; }
+    button { font:inherit; font-size:13px; font-weight:600; padding:9px 13px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:20px; }
+    @media (max-width:680px) { .kpis { grid-template-columns:repeat(2, 1fr); } }
+    .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:15px; }
+    .kpi span { display:block; font-size:12px; color:var(--muted); margin-bottom:3px; }
+    .kpi strong { font-size:24px; letter-spacing:-0.02em; }
+    .matrix { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:20px; }
+    @media (max-width:780px) { .matrix { grid-template-columns:repeat(2, 1fr); } }
+    .q { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--line); border-radius:12px; padding:14px; }
+    .q.star { border-top-color:var(--star); } .q.plow { border-top-color:var(--plow); } .q.puzzle { border-top-color:var(--puzzle); } .q.dog { border-top-color:var(--dog); }
+    .q h3 { margin:0 0 4px; font-size:15px; }
+    .q p { margin:0; font-size:12px; color:var(--muted); }
+    .q strong { font-size:22px; display:block; margin:6px 0 4px; }
+    .table-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    th { font-size:12px; color:var(--muted); font-weight:600; }
+    td input { width:92px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; }
+    td input.name-in { width:175px; }
+    .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    .tag-Star { color:var(--star); border:1px solid var(--star); }
+    .tag-Plowhorse { color:var(--plow); border:1px solid var(--plow); }
+    .tag-Puzzle { color:var(--puzzle); border:1px solid var(--puzzle); }
+    .tag-Dog { color:var(--dog); border:1px solid var(--dog); }
+    .neg { color:var(--dog); font-weight:700; }
+    footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Menu Engineering &amp; Delivery Profit Matrix</h1>
+        <p class="sub">Classify every dish into Stars, Plowhorses, Puzzles, and Dogs (Kasavana &amp; Smith), audit blended food cost %, and compute exact DoorDash/Uber Eats/Rappi/iFood markup prices.</p>
+      </div>
+      <div class="nav">
+        <a href="https://github.com/codeaustral-oss/menu-engineering-calc">GitHub (MIT)</a>
+        <a href="https://github.com/codeaustral-oss/restaurant-menu-benchmarks">Benchmarks</a>
+        <a href="https://menucrafters.com/">MenuCrafters →</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="ctrl"><label for="feePct">Delivery Commission (%)</label><input id="feePct" type="number" min="0" max="45" step="1" value="28" /></div>
+      <div class="ctrl"><label for="pkgCost">Packaging Cost ($)</label><input id="pkgCost" type="number" min="0" max="15" step="0.25" value="1.25" /></div>
+      <button id="addRow" class="primary" type="button">+ Add Dish</button>
+      <button id="exportCsv" type="button">Export CSV</button>
+      <button id="printBtn" type="button">Print Report</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Total Menu Revenue</span><strong id="kRev">—</strong></div>
+      <div class="kpi"><span>Total Gross Profit</span><strong id="kProf">—</strong></div>
+      <div class="kpi"><span>Blended Food Cost</span><strong id="kFc">—</strong></div>
+      <div class="kpi"><span>Avg Contribution Margin</span><strong id="kCm">—</strong></div>
+    </div>
+
+    <div class="matrix">
+      <div class="q star"><h3>Stars</h3><strong id="qStar">0</strong><p>High Profit · High Demand — Feature &amp; protect.</p></div>
+      <div class="q plow"><h3>Plowhorses</h3><strong id="qPlow">0</strong><p>Low Profit · High Demand — Lift price 5-10%.</p></div>
+      <div class="q puzzle"><h3>Puzzles</h3><strong id="qPuzzle">0</strong><p>High Profit · Low Demand — Upgrade photo &amp; placement.</p></div>
+      <div class="q dog"><h3>Dogs</h3><strong id="qDog">0</strong><p>Low Profit · Low Demand — Re-cost or cut.</p></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dish</th><th>Price ($)</th><th>Food Cost ($)</th><th>Units / Mo</th>
+            <th>Food Cost %</th><th>Margin ($)</th><th>Mix %</th><th>Quadrant</th>
+            <th>Delivery Net ($)</th><th>Break-Even Delivery Price</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <span>100% client-side MIT tool · Zero account required.</span>
+      <span>Built by <a href="https://codeaustral.com/">CodeAustral</a> · Design menus at <a href="https://menucrafters.com/">MenuCrafters</a> &amp; upgrade Puzzle dish photos at <a href="https://foodphoto.ai/">FoodPhoto AI</a></span>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { analyzeMenu } from './src/engine.mjs';
+    let items = [
+      { name: 'Smash Burger', price: 16.50, foodCost: 4.40, unitsSold: 420 },
+      { name: 'Truffle Mushroom Pasta', price: 24.00, foodCost: 5.10, unitsSold: 290 },
+      { name: 'Ribeye Steak 12oz', price: 38.00, foodCost: 15.80, unitsSold: 110 },
+      { name: 'Margherita Pizza', price: 18.00, foodCost: 3.60, unitsSold: 380 },
+      { name: 'Crispy Calamari', price: 15.00, foodCost: 3.90, unitsSold: 95 },
+      { name: 'Caesar Salad', price: 14.00, foodCost: 3.10, unitsSold: 310 },
+      { name: 'Seafood Paella', price: 29.00, foodCost: 12.90, unitsSold: 65 },
+      { name: 'House Tiramisu', price: 11.00, foodCost: 2.10, unitsSold: 240 },
+    ];
+    let lastReport = null;
+    const $ = id => document.getElementById(id);
+
+    function render() {
+      const fee = Number($('feePct').value) || 0;
+      const pkg = Number($('pkgCost').value) || 0;
+      lastReport = analyzeMenu(items, { deliveryFeePct: fee, packagingCost: pkg });
+      const s = lastReport.summary;
+      $('kRev').textContent = '$' + s.totalRevenue.toLocaleString();
+      $('kProf').textContent = '$' + s.totalProfit.toLocaleString();
+      $('kFc').textContent = s.blendedFoodCostPct.toFixed(1) + '%';
+      $('kCm').textContent = '$' + s.avgContributionMargin.toFixed(2);
+      $('qStar').textContent = s.counts.Star;
+      $('qPlow').textContent = s.counts.Plowhorse;
+      $('qPuzzle').textContent = s.counts.Puzzle;
+      $('qDog').textContent = s.counts.Dog;
+
+      const tbody = $('rows');
+      tbody.innerHTML = '';
+      lastReport.items.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><input class="name-in" data-i="${idx}" data-k="name" value="${it.name.replace(/"/g, '&quot;')}" /></td>
+          <td><input type="number" step="0.5" data-i="${idx}" data-k="price" value="${it.price}" /></td>
+          <td><input type="number" step="0.1" data-i="${idx}" data-k="foodCost" value="${it.foodCost}" /></td>
+          <td><input type="number" step="10" data-i="${idx}" data-k="unitsSold" value="${it.unitsSold}" /></td>
+          <td>${it.foodCostPct.toFixed(1)}%</td>
+          <td>$${it.contributionMargin.toFixed(2)}</td>
+          <td>${it.mixPct.toFixed(1)}%</td>
+          <td><span class="tag tag-${it.quadrant}" title="${it.action}">${it.quadrant}</span></td>
+          <td class="${it.deliveryNetMargin < 0 ? 'neg' : ''}">$${it.deliveryNetMargin.toFixed(2)}</td>
+          <td>$${it.deliveryMarkupPrice.toFixed(2)}</td>
+          <td><button type="button" data-del="${idx}" aria-label="Remove">×</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    $('rows').addEventListener('change', e => {
+      const i = Number(e.target.dataset.i);
+      const k = e.target.dataset.k;
+      if (Number.isInteger(i) && k) {
+        items[i][k] = k === 'name' ? e.target.value : Number(e.target.value);
+        render();
+      }
+    });
+    $('rows').addEventListener('click', e => {
+      if (e.target.dataset.del !== undefined) {
+        items.splice(Number(e.target.dataset.del), 1);
+        render();
+      }
+    });
+    $('addRow').addEventListener('click', () => { items.push({ name: 'New Dish', price: 18, foodCost: 5, unitsSold: 120 }); render(); });
+    ['feePct', 'pkgCost'].forEach(id => $(id).addEventListener('input', render));
+    $('exportCsv').addEventListener('click', () => {
+      const cols = ['name','price','foodCost','unitsSold','foodCostPct','contributionMargin','mixPct','quadrant','deliveryNetMargin','deliveryMarkupPrice'];
+      const csv = [cols.join(','), ...lastReport.items.map(r => cols.map(c => JSON.stringify(r[c] ?? '')).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'menu-engineering-matrix.csv';
+      a.click();
+    });
+    $('printBtn').addEventListener('click', () => window.print());
+    render();
+  </script>
+</body>
+</html>
