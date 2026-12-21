@@ -16,7 +16,9 @@ export function analyzeMenu(items = [], { deliveryFeePct = 28, packagingCost = 1
       const totalFoodCost = foodCost * unitsSold;
       const totalProfit = cm * unitsSold;
       const deliveryNetMargin = price * (1 - deliveryFeePct / 100) - foodCost - packagingCost;
-      const deliveryMarkupNeeded = ((foodCost + packagingCost + cm) / (1 - deliveryFeePct / 100)) - price;
+      const deliveryMarkupNeeded = deliveryFeePct >= 100
+        ? null
+        : ((foodCost + packagingCost + cm) / (1 - deliveryFeePct / 100)) - price;
       return {
         name, category, price, foodCost, unitsSold,
         contributionMargin: round2(cm),
@@ -25,7 +27,7 @@ export function analyzeMenu(items = [], { deliveryFeePct = 28, packagingCost = 1
         totalFoodCost: round2(totalFoodCost),
         totalProfit: round2(totalProfit),
         deliveryNetMargin: round2(deliveryNetMargin),
-        deliveryMarkupPrice: round2(price + Math.max(0, deliveryMarkupNeeded)),
+        deliveryMarkupPrice: deliveryMarkupNeeded === null ? null : round2(price + Math.max(0, deliveryMarkupNeeded)),
       };
     })
     .filter(x => x.price > 0);

@@ -156,7 +156,7 @@
           <td>${it.mixPct.toFixed(1)}%</td>
           <td><span class="tag tag-${it.quadrant}" title="${it.action}">${it.quadrant}</span></td>
           <td class="${it.deliveryNetMargin < 0 ? 'neg' : ''}">$${it.deliveryNetMargin.toFixed(2)}</td>
-          <td>$${it.deliveryMarkupPrice.toFixed(2)}</td>
+          <td>${it.deliveryMarkupPrice === null ? 'No viable price' : '$' + it.deliveryMarkupPrice.toFixed(2)}</td>
           <td><button type="button" data-del="${idx}" aria-label="Remove">×</button></td>
         `;
         tbody.appendChild(tr);
